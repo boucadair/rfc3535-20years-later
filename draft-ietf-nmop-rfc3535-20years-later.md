@@ -167,6 +167,8 @@ XaaS designs assume the availability of data models that are dynamically instant
    - Accurate control loops for adaptive and deterministic service creation, delivery, and maintenance.
    - Feed an intelligence that will drive appropriate actions to adjust the current status to align with the intended status.
 
+Note, however, that leveraging on plugins, proprietary YANG data models or even CLI is still the rule in many operations, sometimes forced by the need of operating legacy infrastructures. The complexity of developing and maintaining these approach of operation is huge, as it is required to cover many OSes and vendors along the lifetime of a network device. Network models for the realization of services provide some "level" of abstraction and then allows for more automation.
+
 OPS-REQ-STRENGTHEN-DM:
 : Network softwarization can only happen with a strong, committed standardization effort, complemented by active involvement in open-source projects that facilitate access to code.
 : Particularly, without data models, a Network API is essentially useless (see also {{sec-api}}).
@@ -282,14 +284,6 @@ The same common principle applies to when observation timestamping is missing in
 
 OPS-REQ-REUSABILITY:
 : Consider approach to ensure reuse/consistent data structure.
-
-## Proprietary YANG Modules, CLI, and Limited Abstraction {#sec-limit}
-
-Leveraging on plugins, proprietary YANG data models or even CLI is still the rule in many operations, sometimes forced by the need of operating legacy infrastructures.
-
-The complexity of developing and maintaining these approach of operation is huge, as it is required to cover many OSes and vendors along the lifetime of a network device.
-
-Network models for the realization of services provide some "level" of abstraction and then allows for more automation.
 
 ## Distinct Networks, Distinct Management Requirements {#sec-distinct}
 
