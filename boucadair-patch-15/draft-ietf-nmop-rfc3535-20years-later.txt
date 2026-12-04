@@ -80,19 +80,18 @@ Table of Contents
             Models
      2.10. (In)Consistent Data Structures in Network Protocols for
             Data Export
-     2.11. Proprietary YANG Modules, CLI, and Limited Abstraction
-     2.12. Distinct Networks, Distinct Management Requirements
-     2.13. Implications of External Dependency
-     2.14. Too Much Time Between Publication of New Networking
+     2.11. Distinct Networks, Distinct Management Requirements
+     2.12. Implications of External Dependency
+     2.13. Too Much Time Between Publication of New Networking
             Functionality and the Associated YANG
-     2.15. Lack of Implementations of Proposed Solutions
-     2.16. Tooling & Skills
-       2.16.1.  Integration with "native" IT Tooling
-       2.16.2.  IETF Support for Better YANG Integration
-       2.16.3.  Open-source Tools
-       2.16.4.  Skills
-     2.17. New Service Approaches
-     2.18. Many Solutions for the Same Problem, but Lack of Clear
+     2.14. Lack of Implementations of Proposed Solutions
+     2.15. Tooling & Skills
+       2.15.1.  Integration with "native" IT Tooling
+       2.15.2.  IETF Support for Better YANG Integration
+       2.15.3.  Open-source Tools
+       2.15.4.  Skills
+     2.16. New Service Approaches
+     2.17. Many Solutions for the Same Problem, but Lack of Clear
             Applicability Guidance or Cross Reference
    3.  Updated Operators' Requirements
      3.1.  Requirements List
@@ -256,6 +255,15 @@ Table of Contents
 
    *  Feed an intelligence that will drive appropriate actions to adjust
       the current status to align with the intended status.
+
+   Note, however, that leveraging on plugins, proprietary YANG data
+   models or even CLI is still the rule in many operations, sometimes
+   forced by the need of operating legacy infrastructures.  The
+   complexity of developing and maintaining these approach of operation
+   is huge, as it is required to cover many OSes and vendors along the
+   lifetime of a network device.  Network models for the realization of
+   services provide some "level" of abstraction and then allows for more
+   automation.
 
    OPS-REQ-STRENGTHEN-DM:  Network softwarization can only happen with a
       strong, committed standardization effort, complemented by active
@@ -512,20 +520,7 @@ Table of Contents
    OPS-REQ-REUSABILITY:  Consider approach to ensure reuse/consistent
       data structure.
 
-2.11.  Proprietary YANG Modules, CLI, and Limited Abstraction
-
-   Leveraging on plugins, proprietary YANG data models or even CLI is
-   still the rule in many operations, sometimes forced by the need of
-   operating legacy infrastructures.
-
-   The complexity of developing and maintaining these approach of
-   operation is huge, as it is required to cover many OSes and vendors
-   along the lifetime of a network device.
-
-   Network models for the realization of services provide some "level"
-   of abstraction and then allows for more automation.
-
-2.12.  Distinct Networks, Distinct Management Requirements
+2.11.  Distinct Networks, Distinct Management Requirements
 
    From the time [RFC3535] was released up to now, new kinds of services
    and applications have been developed and deployed over time, with
@@ -557,7 +552,7 @@ Table of Contents
       network management technologies that are applicable to a single
       deployment context.
 
-2.13.  Implications of External Dependency
+2.12.  Implications of External Dependency
 
    Networks are being updated to abandon the silo approach from the past
    towards an increasing convergence.  Specifically, there are trends
@@ -596,7 +591,7 @@ Table of Contents
       where it is common to manage problems of heterogeneity and data
       reconciliation across various application domains.
 
-2.14.  Too Much Time Between Publication of New Networking Functionality
+2.13.  Too Much Time Between Publication of New Networking Functionality
        and the Associated YANG
 
    For example, [RFC8667] (IS-IS extensions for SR) was published in
@@ -610,7 +605,7 @@ Table of Contents
       progress in parallel.  That may slow down the protocol
       specification, though.
 
-2.15.  Lack of Implementations of Proposed Solutions
+2.14.  Lack of Implementations of Proposed Solutions
 
    New solutions proposed by WGs such as NETMOD and NETCONF very often
    lack an implementation or only have a partial implementation.  The
@@ -637,9 +632,9 @@ Table of Contents
       implementations, especially during the development of protocols/
       extensions.
 
-2.16.  Tooling & Skills
+2.15.  Tooling & Skills
 
-2.16.1.  Integration with "native" IT Tooling
+2.15.1.  Integration with "native" IT Tooling
 
    To provision and deliver added value services, operators have to
    integrate tools at various layers (network domains, IT, etc.).  These
@@ -656,16 +651,16 @@ Table of Contents
       low-level/network-oriented solution with native "IT tooling"
       (e.g., "https://opentelemetry.io/").
 
-2.16.2.  IETF Support for Better YANG Integration
+2.15.2.  IETF Support for Better YANG Integration
 
-   In addition to the inter-layer integrating (Section 2.16.1), there
+   In addition to the inter-layer integrating (Section 2.15.1), there
    are still concerns about application integration to invoke network
    management libraries.
 
    OPS-REQ-IETF-TOOLS:  Ease exposure of libraries and host tools (e.g.,
       yangkit) to ease integration.
 
-2.16.3.  Open-source Tools
+2.15.3.  Open-source Tools
 
    While there are open-source implementations for NETCONF (e.g.,
    Netopeer2), the gRPC/gNMI suite seems to have more support for tools
@@ -677,7 +672,7 @@ Table of Contents
    OPS-REQ-CLIENT-TOOLS:  Focus on tooling is needed, especially on the
       client side.
 
-2.16.4.  Skills
+2.15.4.  Skills
 
    The IETF is not the expert community in data engineering.  The
    experts are in the data industry.  Without them, integration in data
@@ -686,7 +681,7 @@ Table of Contents
    OPS-REQ-BRIDGE:  Create an ecosystem where data and networking
       engineers can collaborate.
 
-2.17.  New Service Approaches
+2.16.  New Service Approaches
 
    The virtualization trend has made possible to dynamically instantiate
    Service Functions (SFs) in distributed compute facilities in the form
@@ -703,7 +698,7 @@ Table of Contents
       mechanisms for enabling an efficient interplay, while highly
       automating the overall service delivery procedure.
 
-2.18.  Many Solutions for the Same Problem, but Lack of Clear
+2.17.  Many Solutions for the Same Problem, but Lack of Clear
        Applicability Guidance or Cross Reference
 
    There are several solutions that were standardized for network
