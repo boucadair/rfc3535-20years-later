@@ -595,7 +595,7 @@ Table of Contents
        and the Associated YANG
 
    For example, [RFC8667] (IS-IS extensions for SR) was published in
-   December 2019, while the associated UANG module [RFC9902] was
+   December 2019, while the associated YANG module [RFC9902] was
    published more than 6 years later.  There are cases where modules are
    not published (at the time of writing) after more than a decade of WG
    adoption (e.g., [I-D.ietf-idr-bgp-model]).
