@@ -5,13 +5,13 @@
 Network Working Group                                       M. Boucadair
 Internet-Draft                                                    Orange
 Intended status: Informational                           L. M. Contreras
-Expires: 25 May 2027                                       O. G. D. Dios
+Expires: 17 June 2027                                      O. G. D. Dios
                                                               Telefonica
                                                                  T. Graf
                                                                 Swisscom
                                                                R. Rahman
                                                                  Equinix
-                                                        21 November 2026
+                                                        14 December 2026
 
 
 An Update of Operators Requirements on Network Management Protocols and
@@ -48,7 +48,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 25 May 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -80,22 +80,21 @@ Table of Contents
             Models
      2.10. (In)Consistent Data Structures in Network Protocols for
             Data Export
-     2.11. Proprietary YANG Modules, CLI, and Limited Abstraction
-     2.12. Distinct Networks, Distinct Management Requirements
-     2.13. Implications of External Dependency
-     2.14. Too Much Time Between Publication of New Networking
+     2.11. Distinct Networks, Distinct Management Requirements
+     2.12. Implications of External Dependency
+     2.13. Too Much Time Between Publication of New Networking
             Functionality and the Associated YANG
-     2.15. Lack of Implementations of Proposed Solutions
-     2.16. Tooling & Skills
-       2.16.1.  Integration with "native" IT Tooling
-       2.16.2.  IETF Support for Better YANG Integration
-       2.16.3.  Open-source Tools
-       2.16.4.  Skills
-     2.17. New Service Approaches
-     2.18. Many Solutions for the Same Problem, but Lack of Clear
-            Applicability Guidance
+     2.14. Lack of Implementations of Proposed Solutions
+     2.15. Tooling & Skills
+       2.15.1.  Integration with "native" IT Tooling
+       2.15.2.  IETF Support for Better YANG Integration
+       2.15.3.  Open-source Tools
+       2.15.4.  Skills
+     2.16. New Service Approaches
+     2.17. Many Solutions for the Same Problem, but Lack of Clear
+            Applicability Guidance or Cross Reference
    3.  Updated Operators' Requirements
-     3.1.  Summary
+     3.1.  Requirements List
      3.2.  Categorization
      3.3.  Overall New Requirements Levels: Operators View
      3.4.  Consolidated Requirements
@@ -128,6 +127,8 @@ Table of Contents
    *  Intent-based approaches [RFC9315]
 
    *  Telemetry [RFC9232]
+
+   *  IP Flow Information Export (IPFIX) Protocol [RFC7011]
 
    *  NETCONF [RFC6241]
 
@@ -178,7 +179,8 @@ Table of Contents
    *  Broader ecosystem issues requiring coordination beyond the IETF.
 
    Section 3.2 further elaborates on the classification of the
-   requirements identified in this document.  Section 3.4 provides a
+   requirements identified in this document, including how these are
+   mapped to the abovementioned categories.  Section 3.4 provides a
    consolidated view of main requirements that takes into account inputs
    from actors beyond operators.
 
@@ -254,6 +256,15 @@ Table of Contents
    *  Feed an intelligence that will drive appropriate actions to adjust
       the current status to align with the intended status.
 
+   Note, however, that leveraging on plugins, proprietary YANG data
+   models or even CLI is still the rule in many operations, sometimes
+   forced by the need of operating legacy infrastructures.  The
+   complexity of developing and maintaining these approaches is huge, as
+   it is required to cover many OSes and vendors along the lifetime of a
+   network device.  Network models for the realization of services
+   provide some "level" of abstraction and thus allows for more
+   automation.
+
    OPS-REQ-STRENGTHEN-DM:  Network softwarization can only happen with a
       strong, committed standardization effort, complemented by active
       involvement in open-source projects that facilitate access to
@@ -268,8 +279,8 @@ Table of Contents
    standards data models are defined through the IETF, while similar
    ones are defined in other fora such as Openconfig [OC].  Unlike
    service and network models (e.g., L2NM/L2SM and L3NM/L3SM), IETF-
-   defined device models are not widely implemented by vendors as
-   proprietary device models are observed.
+   defined device models are not widely implemented by vendors, who
+   favor proprietary device models.
 
    OPS-REQ-DM-RATIONALIZE:  There is a need to rationalize this space
       and avoid redundant efforts.
@@ -397,12 +408,9 @@ Table of Contents
 
    When a set of network operators were asked to which operational YANG
    data need to be integrated to, the answer homogeneously was message
-   brokers and Time Series Databases.  There is a need to specify how
-   YANG-Push can be integrated into message brokers and references
-   needed YANG-Push extensions and YANG schema registry development.
-   YANG-Push extensions are needed to make YANG-Push messages machine-
-   readable and semantically validatable, to ensure consistent data
-   processing.
+   brokers and Time Series Databases.  YANG-Push extensions are needed
+   to make YANG-Push messages machine-readable and semantically
+   validatable, to ensure consistent data processing.
 
    Another challenge is that the subscribed YANG data referenced with
    'datastore-subtree-filter' or 'datastore-xpath-filter' breaks
@@ -430,7 +438,7 @@ Table of Contents
    OPS-REQ-Y2KG:  Need for a reference specification to translate YANG-
       based data into the Knowledge Graph (KG).
 
-   For example, [I-D.marcas-nmop-knowledge-graph-yang] and
+   For example, [I-D.marcas-nmop-kg-construct] and
    [I-D.tailhardat-nmop-incident-management-noria] discuss YANG-2-KG
    proposals to leverage automated reasoning and graph traversal
    techniques.
@@ -443,7 +451,9 @@ Table of Contents
    some deployments (e.g., YANG-based Optical Network Units (ONU)
    management).
 
-   OPS-REQ-SCALE:  Consider approaches for YANG data models to scale.
+   OPS-REQ-SCALE:  Consider approaches for YANG data models to scale,
+      including protocol considerations (transactions, etc.).
+      Specifically, address telemetry scalability enhancements.
 
 2.9.  Translation and Mapping Between Service/Network and Device Models
 
@@ -474,10 +484,10 @@ Table of Contents
    minimize the processing overhead.  While IPFIX [RFC7011][RFC7012] can
    be applied according to [RFC5472] to gain visibility into the data
    and forwarding planes, due to the amount of data, sampling as defined
-   in [RFC5476] and applied to IPFIX in [RFC5477] and aggregation as
-   defined in [RFC7015] for IPFIX is needed to reduce the amount of
-   exposed data.  While YANG-Push focuses on exposing already YANG
-   modelled data, which eases the correlation among network
+   in [RFC5475] and applied to IPFIX in [RFC5476][RFC5477] and
+   aggregation as defined in [RFC7015] for IPFIX is needed to reduce the
+   amount of exposed data.  While YANG-Push focuses on exposing already
+   YANG modelled data, which eases the correlation among network
    configuration and operational data.
 
    [RFC9232] is an informational document and does not specify what
@@ -487,9 +497,9 @@ Table of Contents
    Network Telemetry protocols is observed.  In particular describing
    timestamping and where the metrics were exported from.  In
    Section 4.2 of [RFC7854] timestamps are optional and sysName
-   [RFC1213] is only carried in the BMP initiation message (Section 4.3
+   [RFC3418] is only carried in the BMP initiation message (Section 4.3
    of [RFC7854]), while the message header of IPFIX defined in
-   Section 4.3 of [RFC7011] lacks the 'sysName' definition.
+   Section 3.1 of [RFC7011] lacks the 'sysName' definition.
 
    The lack of information from where the data is being pushed from is
    only known to the Network Telemetry data collection due to the
@@ -510,20 +520,7 @@ Table of Contents
    OPS-REQ-REUSABILITY:  Consider approach to ensure reuse/consistent
       data structure.
 
-2.11.  Proprietary YANG Modules, CLI, and Limited Abstraction
-
-   Leveraging on plugins, proprietary YANG data models or even CLI is
-   still the rule in many operations, sometimes forced by the need of
-   operating legacy infrastructures.
-
-   The complexity of developing and maintaining these means of operation
-   is huge, as it is required to cover many OSes and vendors along the
-   lifetime of the network device.
-
-   Network models for the realization of services provide some "level"
-   of abstraction and then allows for more automation.
-
-2.12.  Distinct Networks, Distinct Management Requirements
+2.11.  Distinct Networks, Distinct Management Requirements
 
    From the time [RFC3535] was released up to now, new kinds of services
    and applications have been developed and deployed over time, with
@@ -542,12 +539,12 @@ Table of Contents
    management needs to be satisfied.
 
    This reality is different from the one existing at the time of
-   [RFC3535], and as such, the new identified needs can require from
-   novel approaches to guarantee the aforementioned co-existence of
-   services.  Some networks have specific network management
-   requirements such as the need for asynchronous operations or
-   constraints on data compactness.  An example of such networks is
-   Delay-Tolerant Networking (DTN) [RFC4838] or DetNet [RFC8557].
+   [RFC3535], and as such, the new identified needs can require novel
+   approaches to guarantee the aforementioned co-existence of services.
+   Some networks have specific network management requirements such as
+   the need for asynchronous operations or constraints on data
+   compactness.  An example of such networks is Delay-Tolerant
+   Networking (DTN) [RFC4838] or DetNet [RFC8557].
 
    OPS-REQ-NEW-NEED:  Profiling main network management technologies
       (e.g., recommend customized transport parameters such as timeouts
@@ -555,13 +552,13 @@ Table of Contents
       network management technologies that are applicable to a single
       deployment context.
 
-2.13.  Implications of External Dependency
+2.12.  Implications of External Dependency
 
    Networks are being updated to abandon the silo approach from the past
    towards an increasing convergence.  Specifically, there are trends
    towards a tighter interaction and integration of different
    technologies previously considered as totally separated from an
-   operational perspective.  Examples of that trends are the IP and
+   operational perspective.  Examples of such trends are the IP and
    Optical integration (e.g., the introduction of colored interfaces on
    routers), or the extension of deterministic-behavior features to
    Layer 3 networks.  This kind of convergence in most cases creates
@@ -594,26 +591,27 @@ Table of Contents
       where it is common to manage problems of heterogeneity and data
       reconciliation across various application domains.
 
-2.14.  Too Much Time Between Publication of New Networking Functionality
+2.13.  Too Much Time Between Publication of New Networking Functionality
        and the Associated YANG
 
    For example, [RFC8667] (IS-IS extensions for SR) was published in
-   December 2019, while [I-D.ietf-isis-sr-yang] will be published ~5
-   years after.  There are cases where modules are not published after
-   more than a decade of WG adoption (e.g., [I-D.ietf-idr-bgp-model]).
+   December 2019, while the associated YANG module [RFC9902] was
+   published more than 6 years later.  There are cases where modules are
+   not published (at the time of writing) after more than a decade of WG
+   adoption (e.g., [I-D.ietf-idr-bgp-model]).
 
    OPS-REQ-TIMELY-DM:  Consider having YANG as part of the protocol
       specification/change where possible, or have the YANG document
       progress in parallel.  That may slow down the protocol
       specification, though.
 
-2.15.  Lack of Implementations of Proposed Solutions
+2.14.  Lack of Implementations of Proposed Solutions
 
    New solutions proposed by WGs such as NETMOD and NETCONF very often
    lack an implementation or only have a partial implementation.  The
    situation has improved with the last hackathons (e.g., for YANG-
-   Push), but these solutions became RFCs without a known
-   implementation:
+   Push), but these solutions became RFCs without a known implementation
+   at the time of writing this document:
 
    *  YANG-Push [RFC8641]
 
@@ -634,9 +632,9 @@ Table of Contents
       implementations, especially during the development of protocols/
       extensions.
 
-2.16.  Tooling & Skills
+2.15.  Tooling & Skills
 
-2.16.1.  Integration with "native" IT Tooling
+2.15.1.  Integration with "native" IT Tooling
 
    To provision and deliver added value services, operators have to
    integrate tools at various layers (network domains, IT, etc.).  These
@@ -653,19 +651,19 @@ Table of Contents
       low-level/network-oriented solution with native "IT tooling"
       (e.g., "https://opentelemetry.io/").
 
-2.16.2.  IETF Support for Better YANG Integration
+2.15.2.  IETF Support for Better YANG Integration
 
-   In addition to the inter-layer integrating (Section 2.16.1), there
+   In addition to the inter-layer integrating (Section 2.15.1), there
    are still concerns about application integration to invoke network
-   management librairies.
+   management libraries.
 
    OPS-REQ-IETF-TOOLS:  Ease exposure of libraries and host tools (e.g.,
       yangkit) to ease integration.
 
-2.16.3.  Open-source Tools
+2.15.3.  Open-source Tools
 
    While there are open-source implementations for NETCONF (e.g.,
-   NETOPEER), the gRPC/gNMI suite seems to have more support for tools
+   Netopeer2), the gRPC/gNMI suite seems to have more support for tools
    on the client side.  For example, "ygot" generates structures from
    YANG models and these can easily be used by a client to configure a
    device with gNMI.  NETCONF is not supported though (the XML tags are
@@ -674,18 +672,18 @@ Table of Contents
    OPS-REQ-CLIENT-TOOLS:  Focus on tooling is needed, especially on the
       client side.
 
-2.16.4.  Skills
+2.15.4.  Skills
 
    The IETF is not the expert community in data engineering.  The
    experts are in the data industry.  Without them, integration in data
    processing chains like Data Mesh is going to be a challenge.
 
-   OPS-REQ-BRIDGE:  Create an eco-system where data and networking
+   OPS-REQ-BRIDGE:  Create an ecosystem where data and networking
       engineers can collaborate.
 
-2.17.  New Service Approaches
+2.16.  New Service Approaches
 
-   The virtualization trend have made possible to dynamically
+   The virtualization trend has made possible it to dynamically
    instantiate Service Functions (SFs) in distributed compute facilities
    in the form of virtual machines or containers, as micro-services.
    The instantiation of the SFs is governed by cloud management systems,
@@ -700,14 +698,16 @@ Table of Contents
       mechanisms for enabling an efficient interplay, while highly
       automating the overall service delivery procedure.
 
-2.18.  Many Solutions for the Same Problem, but Lack of Clear
-       Applicability Guidance
+2.17.  Many Solutions for the Same Problem, but Lack of Clear
+       Applicability Guidance or Cross Reference
 
    There are several solutions that were standardized for network
    management purposes.  For example, management of ACLs by means of BGP
    FlowSpec [RFC8955][RFC8956] or by means of NETCONF/YANG [RFC8519].
    There is no cross referencing between the two standards or delimits
-   its applicability scope vs the other approach.
+   its applicability scope vs the other approach.  Also, there is no
+   cross reference between the model and metadata of the different
+   sources of information.
 
    Likewise, BGP FlowSpec did not reuse the IPFIX Information Elements.
 
@@ -717,9 +717,9 @@ Table of Contents
 
 3.  Updated Operators' Requirements
 
-3.1.  Summary
+3.1.  Requirements List
 
-   A summary of the operators' requirements discussed in the previous
+   The list of the operators' requirements discussed in the previous
    section is provided below:
 
    OPS-REQ-STRENGTHEN-DM:  Network softwarization can only happen with a
@@ -727,17 +727,18 @@ Table of Contents
       involvement in open-source projects that facilitate access to
       code.
 
-   OPS-REQ-DM-RATIONALIZE:  Rationalize this space and avoid redundant
-      efforts (in almost all layers (IP, optic, etc.)).  Unlike service
-      and network models, Standard-based device models are not widely
-      implemented.
+      Particularly, without data models, a Network API is essentially
+      useless.
+
+   OPS-REQ-DM-RATIONALIZE:  There is a need to rationalize this space
+      and avoid redundant efforts.
 
    OPS-REQ-EASE-EXPOSURE:  Focus on protocols and data models to expose
       network/service capabilities, network-wide services, and related
       operations.
 
-   OPS-REQ-NW-API-DISCOVERY:  Define a reference approach/process for
-      service exposure discovery (APIs discovery).
+   OPS-REQ-NW-API-DISCOVERY:  Define a reference approach for service
+      exposure discovery (APIs discovery).
 
    OPS-REQ-DM2API:  Readily available API specifications should be
       generalized from YANG modules for fast development, prototyping,
@@ -766,20 +767,16 @@ Table of Contents
 
    OPS-REQ-QUICK-BUT-WELL:  Develop a more agile process for the
       development and maintenance of YANG modules in the IETF.  RFCs
-      might not be suited for documenting YANG modules.
+      might not be suitable for documenting YANG modules.
 
    OPS-REQ-INTEGRATION:  Consider approaches to ease integration by-
-      design (e.g., protocols and data models).  The integration covers
-      both horizontal and vertical realms.  For example, there is a lack
-      of enablement of this integration across standard bodies that
-      operators are left to solve.
+      design (e.g., protocols and data models).
 
    OPS-REQ-ITERATE:  Need a velocity and approach to standardization
       that allows for business goals to be incrementally realized.
 
-   OPS-REQ-Y2KG:  Need for reference specifications to translate YANG-
-      based data into the Knowledge Graph.  Sample use cases to
-      illustrate the intended use should be considered as well.
+   OPS-REQ-Y2KG:  Need for a reference specification to translate YANG-
+      based data into the Knowledge Graph (KG).
 
    OPS-REQ-SCALE:  Consider approaches for YANG data models to scale,
       including protocol considerations (transactions, etc.).
@@ -792,11 +789,8 @@ Table of Contents
       deterministic verification, auditing, and tracing back along
       layers/models.
 
-   OPS-REQ-REUSABILITY:  Consider approaches to ensure reuse/consistent
-      data structure across various network management segments.  This
-      will ease correlating data learned using different means (IPFIX
-      [RFC7011], BGP Monitoring Protocol (BMP) [RFC7854], SYSLOG
-      [RFC5424], etc.).
+   OPS-REQ-REUSABILITY:  Consider approach to ensure reuse/consistent
+      data structure.
 
    OPS-REQ-NEW-NEED:  Profiling main network management technologies
       (e.g., recommend customized transport parameters such as timeouts
@@ -804,19 +798,28 @@ Table of Contents
       network management technologies that are applicable to a single
       deployment context.
 
-   OPS-REQ-UNSILO:  Necessity to handle the heterogeneity of data,
-      configuration, and network management/requirements.  Resolving
-      such issue could draw on insights from parallel technical fields
-      such as knowledge engineering practices and concepts associated
-      with Linked Data in the Semantic Web, areas where it is common to
-      manage problems of heterogeneity and data reconciliation across
-      various application domains.
+   OPS-REQ-UNSILO:  The convergence observed in recent years also
+      implies the need for an up-to-date refresh of management
+      capabilities and tools for conventional networks.
+
+      It highlights the necessity to handle the heterogeneity of data,
+      configuration, and network management/requirements.
+
+      From a YANG perspective, this involves easily mapping and relating
+      the data models used to manage each specific segment.
+
+      Resolving such issue could draw on insights from parallel
+      technical fields such as knowledge engineering practices and
+      concepts associated with Linked Data in the Semantic Web, areas
+      where it is common to manage problems of heterogeneity and data
+      reconciliation across various application domains.
 
    OPS-REQ-TIMELY-DM:  Consider having YANG as part of the protocol
       specification/change where possible, or have the YANG document
-      progress in parallel.
+      progress in parallel.  That may slow down the protocol
+      specification, though.
 
-   OPS-REQ-READILY-IMPLEM:  The availability of implementation is
+   OPS-REQ-READILY-IMPLEM:  The availability of implementations is
       concerning.  Consider catalyst approaches to trigger more (open)
       implementations, especially during the development of protocols/
       extensions.
@@ -829,15 +832,13 @@ Table of Contents
       yangkit) to ease integration.
 
    OPS-REQ-CLIENT-TOOLS:  Focus on tooling is needed, especially on the
-      client side.  There is a need for tools that are easy to use.
-      Likewise, there is need for support for multiple friendly, stable,
-      and feature-rich libraries for programming languages.
+      client side.
 
-   OPS-REQ-BRIDGE:  Create an eco-system where data and networking
+   OPS-REQ-BRIDGE:  Create an ecosystem where data and networking
       engineers can collaborate.
 
-   OPS-REQ-GLUE:  Distinct approaches followed in both the compute and
-      the network environments make necessary to define suitable
+   OPS-REQ-GLUE:  The distinct approaches followed in both the compute
+      and the network environments makes necessary to define suitable
       mechanisms for enabling an efficient interplay, while highly
       automating the overall service delivery procedure.
 
@@ -854,8 +855,6 @@ Table of Contents
 
    *  Requires protocol work (Proto)
 
-   *  Impacts deployability of standardized approaches (Deploy)
-
    *  Has implications on integration effort by operators (Int)
 
    *  Requires some adaptations to a Standards Developing Organization
@@ -865,61 +864,72 @@ Table of Contents
 
    *  Is relevant to skill transformations (Skills)
 
-   +===========================+==+=====+======+===+=======+===+======+
-   | Ops Requirement Label     |DM|Proto|Deploy|Int|Process|C&C|Skills|
-   +===========================+==+=====+======+===+=======+===+======+
-   | OPS-REQ-STRENGTHEN-DM     |X |     |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-DM-RATIONALIZE    |X |     |  X   |   |   X   | X |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-EASE-EXPOSURE     |X |  X  |  X   | X |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-NW-API-DISCOVERY  |  |     |  X   | X |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-DM2API            |  |     |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-GUIDE-AND-PROFILE |X |  X  |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-ARCH              |  |  X  |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-REASSESS          |  |  X  |      |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-QUICK-BUT-WELL    |X |  X  |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-INTEGRATION       |  |     |  X   | X |   X   |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-ITERATE           |  |     |      |   |   X   | X |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-Y2KG              |  |     |  X   | X |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-SCALE             |X |  X  |      |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-MAPPING           |  |     |  X   | X |   X   |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-REUSABILITY       |  |  X  |      | X |   X   |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-NEW-NEED          |  |  X  |      |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-UNSILO            |  |     |  X   | X |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-TIMELY-DM         |X |     |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-READILY-IMPLEM    |X |  X  |  X   |   |   X   |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-IT-INTEGRATION    |  |     |  X   | X |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-IETF-TOOLS        |  |     |      |   |   X   |   |  X   |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-CLIENT-TOOLS      |  |     |  X   | X |       |   |  X   |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-BRIDGE            |  |     |      |   |       | X |  X   |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-GLUE              |  |     |      | X |       |   |  X   |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-GUIDANCE          |  |     |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
+    +===========================+==+=======+===+=========+===+========+
+    | Ops Requirement Label     |DM| Proto |Int| Process |C&C| Skills |
+    +===========================+==+=======+===+=========+===+========+
+    | OPS-REQ-STRENGTHEN-DM     |X |       |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-DM-RATIONALIZE    |X |       |   |    X    | X |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-EASE-EXPOSURE     |X |   X   | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-NW-API-DISCOVERY  |  |       | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-DM2API            |  |       |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-GUIDE-AND-PROFILE |X |   X   |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-ARCH              |  |   X   |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-REASSESS          |  |   X   |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-QUICK-BUT-WELL    |X |   X   |   |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-INTEGRATION       |  |       | X |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-ITERATE           |  |       |   |    X    | X |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-Y2KG              |  |       | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-SCALE             |X |   X   |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-MAPPING           |  |       | X |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-REUSABILITY       |  |   X   | X |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-NEW-NEED          |  |   X   |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-UNSILO            |  |       | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-TIMELY-DM         |X |       |   |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-READILY-IMPLEM    |X |   X   |   |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-IT-INTEGRATION    |  |       | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-IETF-TOOLS        |  |       | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-CLIENT-TOOLS      |  |       | X |         |   |   X    |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-BRIDGE            |  |       |   |         | X |   X    |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-GLUE              |  |       | X |         |   |   X    |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-GUIDANCE          |  |       |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
 
-                   Table 1: Requirements Classification
+                    Table 1: Requirements Classification
+
+   The mapping between the various requirements types mentioned in
+   Section 1 and the above categories is as follows:
+
+   *  Recommendations to guide future protocol and data model
+      specifications (DM, Proto).
+
+   *  Recommendations for IETF working practices (Process, Skills).
+
+   *  Broader ecosystem issues requiring coordination beyond the IETF
+      (Int, C&C).
 
 3.3.  Overall New Requirements Levels: Operators View
 
@@ -1002,7 +1012,8 @@ Table of Contents
       REQ-READILY-IMPLEM, OPS-REQ-CLIENT-TOOLS).
 
    *  Have vendors and operators on board at the time of developing a
-      network management solution.
+      network management solution (OPS-REQ-DM-RATIONALIZE, OPS-REQ-
+      READILY-IMPLEM).
 
    *  Provide independent compliance suites to validate features (OPS-
       REQ-GUIDE-AND-PROFILE).
@@ -1078,9 +1089,9 @@ Table of Contents
    [I-D.ietf-core-comi]
               Veillette, M., Van der Stok, P., Pelov, A., Bierman, A.,
               and C. Bormann, "CoAP Management Interface (CORECONF)",
-              Work in Progress, Internet-Draft, draft-ietf-core-comi-22,
-              2 November 2026, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-core-comi-22>.
+              Work in Progress, Internet-Draft, draft-ietf-core-comi-23,
+              11 December 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-core-comi-23>.
 
    [I-D.ietf-grow-peering-api]
               Aguado, C., Griswold, M., Ramseyer, J., Servin, A.,
@@ -1095,14 +1106,6 @@ Table of Contents
               Progress, Internet-Draft, draft-ietf-idr-bgp-model-23, 30
               October 2026, <https://datatracker.ietf.org/doc/html/
               draft-ietf-idr-bgp-model-23>.
-
-   [I-D.ietf-isis-sr-yang]
-              Litkowski, S., Qu, Y., Lindem, A., Chen, H., and J.
-              Tantsura, "A YANG Data Model for IS-IS Segment Routing
-              over the MPLS Data Plane", Work in Progress, Internet-
-              Draft, draft-ietf-isis-sr-yang-31, 6 May 2025,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-isis-sr-
-              yang-31>.
 
    [I-D.ietf-netconf-https-notif]
               Jethanandani, M. and K. Watsen, "An HTTPS-based Transport
@@ -1126,13 +1129,13 @@ Table of Contents
               November 2026, <https://datatracker.ietf.org/doc/html/
               draft-ietf-opsawg-veloce-yang-01>.
 
-   [I-D.marcas-nmop-knowledge-graph-yang]
+   [I-D.marcas-nmop-kg-construct]
               Martinez-Casanueva, I. D., Rodriguez, L. C., and P.
-              Martinez-Julia, "Knowledge Graphs for YANG-based Network
-              Management", Work in Progress, Internet-Draft, draft-
-              marcas-nmop-knowledge-graph-yang-05, 21 October 2024,
+              Martinez-Julia, "Knowledge Graph Construction from Network
+              Data Sources", Work in Progress, Internet-Draft, draft-
+              marcas-nmop-kg-construct-00, 26 February 2025,
               <https://datatracker.ietf.org/doc/html/draft-marcas-nmop-
-              knowledge-graph-yang-05>.
+              kg-construct-00>.
 
    [I-D.openconfig-rtgwg-gnmi-spec]
               Shakir, R., Shaikh, A., Borman, P., Hines, M., Lebsack,
@@ -1168,24 +1171,25 @@ Table of Contents
               <https://docs.opendaylight.org/projects/bgpcep/en/latest/
               graph/graph-user-guide-graph-model.html#>.
 
-   [RFC1213]  McCloghrie, K. and M. Rose, "Management Information Base
-              for Network Management of TCP/IP-based internets: MIB-II",
-              STD 17, RFC 1213, DOI 10.17487/RFC1213, March 1991,
-              <https://www.rfc-editor.org/rfc/rfc1213>.
+   [RFC3418]  Presuhn, R., Ed., "Management Information Base (MIB) for
+              the Simple Network Management Protocol (SNMP)", STD 62,
+              RFC 3418, DOI 10.17487/RFC3418, December 2002,
+              <https://www.rfc-editor.org/rfc/rfc3418>.
 
    [RFC4838]  Cerf, V., Burleigh, S., Hooke, A., Torgerson, L., Durst,
               R., Scott, K., Fall, K., and H. Weiss, "Delay-Tolerant
               Networking Architecture", RFC 4838, DOI 10.17487/RFC4838,
               April 2007, <https://www.rfc-editor.org/rfc/rfc4838>.
 
-   [RFC5424]  Gerhards, R., "The Syslog Protocol", RFC 5424,
-              DOI 10.17487/RFC5424, March 2009,
-              <https://www.rfc-editor.org/rfc/rfc5424>.
-
    [RFC5472]  Zseby, T., Boschi, E., Brownlee, N., and B. Claise, "IP
               Flow Information Export (IPFIX) Applicability", RFC 5472,
               DOI 10.17487/RFC5472, March 2009,
               <https://www.rfc-editor.org/rfc/rfc5472>.
+
+   [RFC5475]  Zseby, T., Molina, M., Duffield, N., Niccolini, S., and F.
+              Raspall, "Sampling and Filtering Techniques for IP Packet
+              Selection", RFC 5475, DOI 10.17487/RFC5475, March 2009,
+              <https://www.rfc-editor.org/rfc/rfc5475>.
 
    [RFC5476]  Claise, B., Ed., Johnson, A., and J. Quittek, "Packet
               Sampling (PSAMP) Protocol Specifications", RFC 5476,
@@ -1370,6 +1374,11 @@ Table of Contents
               and Attachment Circuits as a Service (ACaaS)", RFC 9834,
               DOI 10.17487/RFC9834, September 2025,
               <https://www.rfc-editor.org/rfc/rfc9834>.
+
+   [RFC9902]  Litkowski, S., Qu, Y., Lindem, A., Chen, I., and J.
+              Tantsura, "A YANG Data Model for IS-IS Segment Routing
+              over the MPLS Data Plane", RFC 9902, DOI 10.17487/RFC9902,
+              December 2025, <https://www.rfc-editor.org/rfc/rfc9902>.
 
    [RFC9968]  Hardaker, W. and D. Dhody, "Report from the IAB Workshop
               on the Next Era of Network Management Operations
