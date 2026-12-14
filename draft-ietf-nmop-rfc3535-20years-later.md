@@ -338,7 +338,7 @@ OPS-REQ-READILY-IMPLEM:
 To provision and deliver value-added services, operators have to integrate tools at various layers (network domains, IT, etc.). These tools are managed by distinct teams and are usually adhering to architectures defined by distinct bodies. For example, the TM Forum standardizes Service Ordering, Activation and Configuration, Service Catalog, and other relevant APIs. The IT stratum has to interwork with the underlying network management components (including configuration) to provision and operate a service. This leads to an integration complexity and also suboptimal design solutions as the same functions may be implemented (differently) at distinct layers.
 
 OPS-REQ-IT-INTEGRATION:
-: There is a need to ease the integration of low-level, network-oriented solution with native "IT tooling" (e.g., "https://opentelemetry.io/").
+: There is a need to ease the integration of low-level, network-oriented solution with native "IT tooling" (e.g., `https://opentelemetry.io/`).
 
 ### IETF Support for Better YANG Integration {#sec-ietf-in}
 
@@ -447,7 +447,7 @@ OPS-REQ-READILY-IMPLEM:
 : The availability of implementations is concerning. Consider catalyst approaches to trigger more (open) implementations, especially during the development of protocols/extensions.
 
 OPS-REQ-IT-INTEGRATION:
-: There is a need to ease the integration of low-level, network-oriented solution with native "IT tooling" (e.g., https://opentelemetry.io/).
+: There is a need to ease the integration of low-level, network-oriented solution with native "IT tooling" (e.g., `https://opentelemetry.io/`).
 
 OPS-REQ-IETF-TOOLS:
 : Ease exposure of libraries and host tools (e.g., `yangkit`) to ease integration.
