@@ -242,6 +242,7 @@ Another challenge is that the subscribed YANG data referenced with 'datastore-su
 
 OPS-REQ-INTEGRATION:
 : Consider approaches to ease integration by-design (e.g., protocols and data models).
+: The integration covers both horizontal and vertical realms.  For example, there is a lack	of enablement of this integration across standard bodies that operators are left to solve.
 
 OPS-REQ-ITERATE:
 : Need a velocity and approach to standardization that allows for business goals to be incrementally realized.
@@ -414,6 +415,7 @@ OPS-REQ-QUICK-BUT-WELL:
 
 OPS-REQ-INTEGRATION:
 : Consider approaches to ease integration by-design (e.g., protocols and data models).
+: The integration covers both horizontal and vertical realms. For example, there is a lack	of enablement of this integration across standard bodies that operators are left to solve.
 
 OPS-REQ-ITERATE:
 : Need a velocity and approach to standardization that allows for business goals to be incrementally realized.
