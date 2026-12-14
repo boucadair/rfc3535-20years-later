@@ -650,7 +650,7 @@ Table of Contents
 
    OPS-REQ-IT-INTEGRATION:  There is a need to ease the integration of
       low-level, network-oriented solution with native "IT tooling"
-      (e.g., "https://opentelemetry.io/").
+      (e.g., https://opentelemetry.io/).
 
 2.15.2.  IETF Support for Better YANG Integration
 
