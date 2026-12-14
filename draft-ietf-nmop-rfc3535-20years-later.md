@@ -124,7 +124,7 @@ Since the publication of {{!RFC3535}}, major advances were achieved in the netwo
 * Models for management of services, networks, and devices {{?RFC8199}}{{?RFC8309}}
 * Network APIs (e.g., {{CAMARA}})
 * Virtualization {{?RFC8568}}
-* Containerization {{?I-D.ietf-bmwg-containerized-infra}}
+* Containerization {{?I-D.ietf-bpm-containerized-infra}}
 
 See also "An Overview of the IETF Network Management Standards" {{?RFC6632}}.
 
