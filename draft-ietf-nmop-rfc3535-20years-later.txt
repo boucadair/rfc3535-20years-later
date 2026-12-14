@@ -326,7 +326,7 @@ Table of Contents
 
    Many NETCONF-related features are (being) specified by the IETF, but
    these features are not widely supported (e.g., YANG-Push [RFC8639]).
-   Some of these are not implemented because of the unbalance between
+   Some of these are not implemented because of the imbalance between
    actual operational need vs. complexity.
 
    OPS-REQ-GUIDE-AND-PROFILE:  The target application/applicability of a
@@ -407,9 +407,9 @@ Table of Contents
    the metadata which would ensure machine readability.
 
    When a set of network operators were asked to which operational YANG
-   data need to be integrated to, the answer homogeneously was message
-   brokers and Time Series Databases.  YANG-Push extensions are needed
-   to make YANG-Push messages machine-readable and semantically
+   data need to be integrated to, the answer consistently pointed to
+   message brokers and Time Series Databases.  YANG-Push extensions are
+   needed to make YANG-Push messages machine-readable and semantically
    validatable, to ensure consistent data processing.
 
    Another challenge is that the subscribed YANG data referenced with
@@ -685,7 +685,7 @@ Table of Contents
 
 2.16.  New Service Approaches
 
-   The virtualization trend has made possible it to dynamically
+   The virtualization trend has made it possible to dynamically
    instantiate Service Functions (SFs) in distributed compute facilities
    in the form of virtual machines or containers, as micro-services.
    The instantiation of the SFs is governed by cloud management systems,
@@ -871,7 +871,7 @@ Table of Contents
     +===========================+==+=======+===+=========+===+========+
     | Ops Requirement Label     |DM| Proto |Int| Process |C&C| Skills |
     +===========================+==+=======+===+=========+===+========+
-    | OPS-REQ-STRENGTHEN-DM     |X |       |   |         |   |        |
+    | OPS-REQ-STRENGTHEN-DM     |X |       |   |         | X |        |
     +---------------------------+--+-------+---+---------+---+--------+
     | OPS-REQ-DM-RATIONALIZE    |X |       |   |    X    | X |        |
     +---------------------------+--+-------+---+---------+---+--------+
@@ -879,7 +879,7 @@ Table of Contents
     +---------------------------+--+-------+---+---------+---+--------+
     | OPS-REQ-NW-API-DISCOVERY  |  |       | X |         |   |        |
     +---------------------------+--+-------+---+---------+---+--------+
-    | OPS-REQ-DM2API            |  |       |   |         |   |        |
+    | OPS-REQ-DM2API            |  |       | X |         |   |        |
     +---------------------------+--+-------+---+---------+---+--------+
     | OPS-REQ-GUIDE-AND-PROFILE |X |   X   |   |         |   |        |
     +---------------------------+--+-------+---+---------+---+--------+
@@ -919,7 +919,7 @@ Table of Contents
     +---------------------------+--+-------+---+---------+---+--------+
     | OPS-REQ-GLUE              |  |       | X |         |   |   X    |
     +---------------------------+--+-------+---+---------+---+--------+
-    | OPS-REQ-GUIDANCE          |  |       |   |         |   |        |
+    | OPS-REQ-GUIDANCE          |  |       | X |         |   |        |
     +---------------------------+--+-------+---+---------+---+--------+
 
                     Table 1: Requirements Classification
