@@ -353,7 +353,7 @@ While there are open-source implementations for NETCONF (e.g., Netopeer2), the g
 For example, "ygot" generates structures from YANG models and these can easily be used by a client to configure a device with gNMI. NETCONF is not supported though (the XML tags are needed).
 
 OPS-REQ-CLIENT-TOOLS:
-: Focus on tooling is needed, especially on the client side.
+: Focus on tooling is needed, especially on the client side. There is a need for tools that are easy to use. Likewise, there is need for support for multiple friendly, stable,	and feature-rich libraries for programming languages.
 
 ### Skills {#sec-skills}
 
@@ -453,7 +453,7 @@ OPS-REQ-IETF-TOOLS:
 : Ease exposure of libraries and host tools (e.g., `yangkit`) to ease integration.
 
 OPS-REQ-CLIENT-TOOLS:
-: Focus on tooling is needed, especially on the client side.
+: Focus on tooling is needed, especially on the client side. There is a need for tools that are easy to use. Likewise, there is need for support for multiple friendly, stable,	and feature-rich libraries for programming languages.
 
 OPS-REQ-BRIDGE:
 : Create an ecosystem where data and networking engineers can collaborate.
