@@ -670,7 +670,9 @@ Table of Contents
    needed).
 
    OPS-REQ-CLIENT-TOOLS:  Focus on tooling is needed, especially on the
-      client side.
+      client side.  There is a need for tools that are easy to use.
+      Likewise, there is need for support for multiple friendly, stable,
+      and feature-rich libraries for programming languages.
 
 2.15.4.  Skills
 
@@ -832,7 +834,9 @@ Table of Contents
       yangkit) to ease integration.
 
    OPS-REQ-CLIENT-TOOLS:  Focus on tooling is needed, especially on the
-      client side.
+      client side.  There is a need for tools that are easy to use.
+      Likewise, there is need for support for multiple friendly, stable,
+      and feature-rich libraries for programming languages.
 
    OPS-REQ-BRIDGE:  Create an ecosystem where data and networking
       engineers can collaborate.
