@@ -259,10 +259,10 @@ Table of Contents
    Note, however, that leveraging on plugins, proprietary YANG data
    models or even CLI is still the rule in many operations, sometimes
    forced by the need of operating legacy infrastructures.  The
-   complexity of developing and maintaining these approach of operation
-   is huge, as it is required to cover many OSes and vendors along the
-   lifetime of a network device.  Network models for the realization of
-   services provide some "level" of abstraction and then allows for more
+   complexity of developing and maintaining these approaches is huge, as
+   it is required to cover many OSes and vendors along the lifetime of a
+   network device.  Network models for the realization of services
+   provide some "level" of abstraction and thus allows for more
    automation.
 
    OPS-REQ-STRENGTHEN-DM:  Network softwarization can only happen with a
@@ -484,7 +484,7 @@ Table of Contents
    minimize the processing overhead.  While IPFIX [RFC7011][RFC7012] can
    be applied according to [RFC5472] to gain visibility into the data
    and forwarding planes, due to the amount of data, sampling as defined
-   in [RFC5476] and applied to IPFIX in [RFC5476][RFC5477] and
+   in [RFC5475] and applied to IPFIX in [RFC5476][RFC5477] and
    aggregation as defined in [RFC7015] for IPFIX is needed to reduce the
    amount of exposed data.  While YANG-Push focuses on exposing already
    YANG modelled data, which eases the correlation among network
@@ -683,11 +683,11 @@ Table of Contents
 
 2.16.  New Service Approaches
 
-   The virtualization trend has made possible to dynamically instantiate
-   Service Functions (SFs) in distributed compute facilities in the form
-   of virtual machines or containers, as micro-services.  The
-   instantiation of the SFs is governed by cloud management systems, as
-   it is the connectivity among the different instances or micro-
+   The virtualization trend has made possible it to dynamically
+   instantiate Service Functions (SFs) in distributed compute facilities
+   in the form of virtual machines or containers, as micro-services.
+   The instantiation of the SFs is governed by cloud management systems,
+   as it is the connectivity among the different instances or micro-
    services.  That connectivity is typically realized by using overlay
    mechanisms, without any further interaction with the network.
    However, this approach seems to be insufficient for future services
@@ -855,8 +855,6 @@ Table of Contents
 
    *  Requires protocol work (Proto)
 
-   *  Impacts deployability of standardized approaches (Deploy)
-
    *  Has implications on integration effort by operators (Int)
 
    *  Requires some adaptations to a Standards Developing Organization
@@ -866,64 +864,64 @@ Table of Contents
 
    *  Is relevant to skill transformations (Skills)
 
-   +===========================+==+=====+======+===+=======+===+======+
-   | Ops Requirement Label     |DM|Proto|Deploy|Int|Process|C&C|Skills|
-   +===========================+==+=====+======+===+=======+===+======+
-   | OPS-REQ-STRENGTHEN-DM     |X |     |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-DM-RATIONALIZE    |X |     |  X   |   |   X   | X |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-EASE-EXPOSURE     |X |  X  |  X   | X |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-NW-API-DISCOVERY  |  |     |  X   | X |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-DM2API            |  |     |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-GUIDE-AND-PROFILE |X |  X  |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-ARCH              |  |  X  |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-REASSESS          |  |  X  |      |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-QUICK-BUT-WELL    |X |  X  |  X   |   |   X   |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-INTEGRATION       |  |     |  X   | X |   X   |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-ITERATE           |  |     |      |   |   X   | X |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-Y2KG              |  |     |  X   | X |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-SCALE             |X |  X  |      |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-MAPPING           |  |     |  X   | X |   X   |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-REUSABILITY       |  |  X  |      | X |   X   |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-NEW-NEED          |  |  X  |      |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-UNSILO            |  |     |  X   | X |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-TIMELY-DM         |X |     |  X   |   |   X   |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-READILY-IMPLEM    |X |  X  |  X   |   |   X   |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-IT-INTEGRATION    |  |     |  X   | X |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-IETF-TOOLS        |  |     |  X   | X |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-CLIENT-TOOLS      |  |     |  X   | X |       |   |  X   |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-BRIDGE            |  |     |      |   |       | X |  X   |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-GLUE              |  |     |      | X |       |   |  X   |
-   +---------------------------+--+-----+------+---+-------+---+------+
-   | OPS-REQ-GUIDANCE          |  |     |  X   |   |       |   |      |
-   +---------------------------+--+-----+------+---+-------+---+------+
+    +===========================+==+=======+===+=========+===+========+
+    | Ops Requirement Label     |DM| Proto |Int| Process |C&C| Skills |
+    +===========================+==+=======+===+=========+===+========+
+    | OPS-REQ-STRENGTHEN-DM     |X |       |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-DM-RATIONALIZE    |X |       |   |    X    | X |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-EASE-EXPOSURE     |X |   X   | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-NW-API-DISCOVERY  |  |       | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-DM2API            |  |       |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-GUIDE-AND-PROFILE |X |   X   |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-ARCH              |  |   X   |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-REASSESS          |  |   X   |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-QUICK-BUT-WELL    |X |   X   |   |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-INTEGRATION       |  |       | X |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-ITERATE           |  |       |   |    X    | X |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-Y2KG              |  |       | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-SCALE             |X |   X   |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-MAPPING           |  |       | X |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-REUSABILITY       |  |   X   | X |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-NEW-NEED          |  |   X   |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-UNSILO            |  |       | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-TIMELY-DM         |X |       |   |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-READILY-IMPLEM    |X |   X   |   |    X    |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-IT-INTEGRATION    |  |       | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-IETF-TOOLS        |  |       | X |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-CLIENT-TOOLS      |  |       | X |         |   |   X    |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-BRIDGE            |  |       |   |         | X |   X    |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-GLUE              |  |       | X |         |   |   X    |
+    +---------------------------+--+-------+---+---------+---+--------+
+    | OPS-REQ-GUIDANCE          |  |       |   |         |   |        |
+    +---------------------------+--+-------+---+---------+---+--------+
 
-                   Table 1: Requirements Classification
+                    Table 1: Requirements Classification
 
-   The mapping beteween the various requirements types mentioned in
-   Section 1 and these above categories is as follows:
+   The mapping between the various requirements types mentioned in
+   Section 1 and the above categories is as follows:
 
    *  Recommendations to guide future protocol and data model
       specifications (DM, Proto).
@@ -1187,6 +1185,11 @@ Table of Contents
               Flow Information Export (IPFIX) Applicability", RFC 5472,
               DOI 10.17487/RFC5472, March 2009,
               <https://www.rfc-editor.org/rfc/rfc5472>.
+
+   [RFC5475]  Zseby, T., Molina, M., Duffield, N., Niccolini, S., and F.
+              Raspall, "Sampling and Filtering Techniques for IP Packet
+              Selection", RFC 5475, DOI 10.17487/RFC5475, March 2009,
+              <https://www.rfc-editor.org/rfc/rfc5475>.
 
    [RFC5476]  Claise, B., Ed., Johnson, A., and J. Quittek, "Packet
               Sampling (PSAMP) Protocol Specifications", RFC 5476,

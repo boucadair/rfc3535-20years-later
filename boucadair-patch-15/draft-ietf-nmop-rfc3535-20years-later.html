@@ -1407,7 +1407,7 @@ which was instrumental for developing NETCONF <span>[<a href="#RFC6241" class="c
             <p id="section-2.1-8.6.1">Feed an intelligence that will drive appropriate actions to adjust the current status to align with the intended status.<a href="#section-2.1-8.6.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-2.1-9">Note, however, that leveraging on plugins, proprietary YANG data models or even CLI is still the rule in many operations, sometimes forced by the need of operating legacy infrastructures. The complexity of developing and maintaining these approach of operation is huge, as it is required to cover many OSes and vendors along the lifetime of a network device. Network models for the realization of services provide some "level" of abstraction and then allows for more automation.<a href="#section-2.1-9" class="pilcrow">¶</a></p>
+<p id="section-2.1-9">Note, however, that leveraging on plugins, proprietary YANG data models or even CLI is still the rule in many operations, sometimes forced by the need of operating legacy infrastructures. The complexity of developing and maintaining these approaches is huge, as it is required to cover many OSes and vendors along the lifetime of a network device. Network models for the realization of services provide some "level" of abstraction and thus allows for more automation.<a href="#section-2.1-9" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlParallel" id="section-2.1-10">
           <dt id="section-2.1-10.1">OPS-REQ-STRENGTHEN-DM:</dt>
           <dd style="margin-left: 1.5em" id="section-2.1-10.2">
@@ -1600,7 +1600,7 @@ is no programmatic approach to ensure cross-layer mappings. "Cross-layer mapping
         <h3 id="name-inconsistent-data-structure">
 <a href="#section-2.10" class="section-number selfRef">2.10. </a><a href="#name-inconsistent-data-structure" class="section-name selfRef">(In)Consistent Data Structures in Network Protocols for Data Export</a>
         </h3>
-<p id="section-2.10-1">Network Telemetry, as described in <span>[<a href="#RFC9232" class="cite xref">RFC9232</a>]</span>, involves a set of protocols. Due to the different requirements, one Network Telemetry protocol doesn't address all needs. This is mainly due to the nature of the subscribed data. BGP Monitoring Protocol (BMP) <span>[<a href="#RFC7854" class="cite xref">RFC7854</a>]</span> adds monitoring and tracing capabilities natively to the BGP process to minimize the processing overhead. While IPFIX <span>[<a href="#RFC7011" class="cite xref">RFC7011</a>]</span><span>[<a href="#RFC7012" class="cite xref">RFC7012</a>]</span> can be applied according to <span>[<a href="#RFC5472" class="cite xref">RFC5472</a>]</span> to gain visibility into the data and forwarding planes, due to the amount of data, sampling as defined in <span>[<a href="#RFC5476" class="cite xref">RFC5476</a>]</span> and applied to IPFIX in <span>[<a href="#RFC5476" class="cite xref">RFC5476</a>]</span><span>[<a href="#RFC5477" class="cite xref">RFC5477</a>]</span> and aggregation as defined in <span>[<a href="#RFC7015" class="cite xref">RFC7015</a>]</span> for IPFIX is needed to reduce the amount of exposed data. While YANG-Push focuses on exposing already YANG modelled data, which eases the correlation among network configuration and operational data.<a href="#section-2.10-1" class="pilcrow">¶</a></p>
+<p id="section-2.10-1">Network Telemetry, as described in <span>[<a href="#RFC9232" class="cite xref">RFC9232</a>]</span>, involves a set of protocols. Due to the different requirements, one Network Telemetry protocol doesn't address all needs. This is mainly due to the nature of the subscribed data. BGP Monitoring Protocol (BMP) <span>[<a href="#RFC7854" class="cite xref">RFC7854</a>]</span> adds monitoring and tracing capabilities natively to the BGP process to minimize the processing overhead. While IPFIX <span>[<a href="#RFC7011" class="cite xref">RFC7011</a>]</span><span>[<a href="#RFC7012" class="cite xref">RFC7012</a>]</span> can be applied according to <span>[<a href="#RFC5472" class="cite xref">RFC5472</a>]</span> to gain visibility into the data and forwarding planes, due to the amount of data, sampling as defined in <span>[<a href="#RFC5475" class="cite xref">RFC5475</a>]</span> and applied to IPFIX in <span>[<a href="#RFC5476" class="cite xref">RFC5476</a>]</span><span>[<a href="#RFC5477" class="cite xref">RFC5477</a>]</span> and aggregation as defined in <span>[<a href="#RFC7015" class="cite xref">RFC7015</a>]</span> for IPFIX is needed to reduce the amount of exposed data. While YANG-Push focuses on exposing already YANG modelled data, which eases the correlation among network configuration and operational data.<a href="#section-2.10-1" class="pilcrow">¶</a></p>
 <p id="section-2.10-2"><span>[<a href="#RFC9232" class="cite xref">RFC9232</a>]</span> is an informational document and does not specify what these Network Telemetry protocols should have in common to ensure consistent data structures for data export. While data types are fairly well aligned, a lack of metadata standardization among the Network Telemetry protocols is observed. In particular describing timestamping and where the metrics were exported from. In <span><a href="https://rfc-editor.org/rfc/rfc7854#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC7854" class="cite xref">RFC7854</a>]</span> timestamps are optional and sysName <span>[<a href="#RFC3418" class="cite xref">RFC3418</a>]</span> is only carried in the BMP initiation message (<span><a href="https://rfc-editor.org/rfc/rfc7854#section-4.3" class="relref">Section 4.3</a> of [<a href="#RFC7854" class="cite xref">RFC7854</a>]</span>), while the message header of IPFIX defined in <span><a href="https://rfc-editor.org/rfc/rfc7011#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC7011" class="cite xref">RFC7011</a>]</span> lacks the 'sysName' definition.<a href="#section-2.10-2" class="pilcrow">¶</a></p>
 <p id="section-2.10-3">The lack of information from where the data is being pushed from is only known to the Network Telemetry data collection due to the transport session being established from the network node exporting the information. When Network Telemetry messages are being transformed and forwarded, this information is being lost. Therefore, it is common among network operators to augment 'sysName' and other metadata at the data collection.<a href="#section-2.10-3" class="pilcrow">¶</a></p>
 <p id="section-2.10-4">The same common principle applies to when observation timestamping is missing in the Network Telemetry message. Since the data collection is the closest element to the network, a time stamp is added to give the network operator at least the information when the Network Telemetry message was collected. However, since Network Telemetry addresses real-time streaming needs, this is often not accurate enough for data correlation.<a href="#section-2.10-4" class="pilcrow">¶</a></p>
@@ -1778,7 +1778,7 @@ For example, "ygot" generates structures from YANG models and these can easily b
         <h3 id="name-new-service-approaches">
 <a href="#section-2.16" class="section-number selfRef">2.16. </a><a href="#name-new-service-approaches" class="section-name selfRef">New Service Approaches</a>
         </h3>
-<p id="section-2.16-1">The virtualization trend has made possible to dynamically instantiate Service Functions (SFs) in distributed compute facilities in the form of virtual machines or containers, as micro-services. The instantiation of the SFs is governed by cloud management systems, as it is the connectivity among the different instances or micro-services. That connectivity is typically realized by using overlay mechanisms, without any further interaction with the network. However, this approach seems to be insufficient for future services demanding stringent requirements in terms of SLOs.<a href="#section-2.16-1" class="pilcrow">¶</a></p>
+<p id="section-2.16-1">The virtualization trend has made possible it to dynamically instantiate Service Functions (SFs) in distributed compute facilities in the form of virtual machines or containers, as micro-services. The instantiation of the SFs is governed by cloud management systems, as it is the connectivity among the different instances or micro-services. That connectivity is typically realized by using overlay mechanisms, without any further interaction with the network. However, this approach seems to be insufficient for future services demanding stringent requirements in terms of SLOs.<a href="#section-2.16-1" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlParallel" id="section-2.16-2">
           <dt id="section-2.16-2.1">OPS-REQ-GLUE:</dt>
           <dd style="margin-left: 1.5em" id="section-2.16-2.2">
@@ -1981,19 +1981,16 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
             <p id="section-3.2-2.2.1">Requires protocol work (Proto)<a href="#section-3.2-2.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.2-2.3">
-            <p id="section-3.2-2.3.1">Impacts deployability of standardized approaches (Deploy)<a href="#section-3.2-2.3.1" class="pilcrow">¶</a></p>
+            <p id="section-3.2-2.3.1">Has implications on integration effort by operators (Int)<a href="#section-3.2-2.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.2-2.4">
-            <p id="section-3.2-2.4.1">Has implications on integration effort by operators (Int)<a href="#section-3.2-2.4.1" class="pilcrow">¶</a></p>
+            <p id="section-3.2-2.4.1">Requires some adaptations to a Standards Developing Organization (SDO) process (Process)<a href="#section-3.2-2.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.2-2.5">
-            <p id="section-3.2-2.5.1">Requires some adaptations to a Standards Developing Organization (SDO) process (Process)<a href="#section-3.2-2.5.1" class="pilcrow">¶</a></p>
+            <p id="section-3.2-2.5.1">Allows better coordination (Collaboration &amp; Cooperation (C&amp;C))<a href="#section-3.2-2.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.2-2.6">
-            <p id="section-3.2-2.6.1">Allows better coordination (Collaboration &amp; Cooperation (C&amp;C))<a href="#section-3.2-2.6.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-3.2-2.7">
-            <p id="section-3.2-2.7.1">Is relevant to skill transformations (Skills)<a href="#section-3.2-2.7.1" class="pilcrow">¶</a></p>
+            <p id="section-3.2-2.6.1">Is relevant to skill transformations (Skills)<a href="#section-3.2-2.6.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <span id="name-requirements-classification"></span><div id="_table-req-cat">
@@ -2007,7 +2004,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <th class="text-left" rowspan="1" colspan="1">Ops Requirement Label</th>
               <th class="text-center" rowspan="1" colspan="1">DM</th>
               <th class="text-center" rowspan="1" colspan="1">Proto</th>
-              <th class="text-center" rowspan="1" colspan="1">Deploy</th>
               <th class="text-center" rowspan="1" colspan="1">Int</th>
               <th class="text-center" rowspan="1" colspan="1">Process</th>
               <th class="text-center" rowspan="1" colspan="1">C&amp;C</th>
@@ -2019,7 +2015,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-STRENGTHEN-DM</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2029,7 +2024,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-DM-RATIONALIZE</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
@@ -2037,7 +2031,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-EASE-EXPOSURE</td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
@@ -2050,7 +2043,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2059,7 +2051,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-DM2API</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2067,7 +2058,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-GUIDE-AND-PROFILE</td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2078,7 +2068,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
             <tr>
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-ARCH</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2093,11 +2082,9 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-QUICK-BUT-WELL</td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2111,13 +2098,11 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-ITERATE</td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2129,7 +2114,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-Y2KG</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2143,13 +2127,11 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-MAPPING</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2159,7 +2141,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-REUSABILITY</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2173,13 +2154,11 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-UNSILO</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2189,7 +2168,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-TIMELY-DM</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2197,7 +2175,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-READILY-IMPLEM</td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2210,7 +2187,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2220,7 +2196,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2229,7 +2204,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-CLIENT-TOOLS</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2241,13 +2215,11 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-GLUE</td>
-              <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1">X</td>
@@ -2259,7 +2231,6 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
               <td class="text-left" rowspan="1" colspan="1">OPS-REQ-GUIDANCE</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
-              <td class="text-center" rowspan="1" colspan="1">X</td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
               <td class="text-center" rowspan="1" colspan="1"> </td>
@@ -2268,7 +2239,7 @@ That may slow down the protocol specification, though.<a href="#section-3.1-2.44
           </tbody>
         </table>
 </div>
-<p id="section-3.2-4">The mapping beteween the various requirements types mentioned in <a href="#sec-intro" class="auto internal xref">Section 1</a> and these above categories is as follows:<a href="#section-3.2-4" class="pilcrow">¶</a></p>
+<p id="section-3.2-4">The mapping between the various requirements types mentioned in <a href="#sec-intro" class="auto internal xref">Section 1</a> and the above categories is as follows:<a href="#section-3.2-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.2-5.1">
             <p id="section-3.2-5.1.1">Recommendations to guide future protocol and data model specifications (DM, Proto).<a href="#section-3.2-5.1.1" class="pilcrow">¶</a></p>
@@ -2578,6 +2549,10 @@ can be easily correlated with underlying functionalities (OPS-REQ-INTEGRATION).<
 <dt id="RFC5472">[RFC5472]</dt>
         <dd>
 <span class="refAuthor">Zseby, T.</span>, <span class="refAuthor">Boschi, E.</span>, <span class="refAuthor">Brownlee, N.</span>, and <span class="refAuthor">B. Claise</span>, <span class="refTitle">"IP Flow Information Export (IPFIX) Applicability"</span>, <span class="seriesInfo">RFC 5472</span>, <span class="seriesInfo">DOI 10.17487/RFC5472</span>, <time datetime="2009-03" class="refDate">March 2009</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5472">https://www.rfc-editor.org/rfc/rfc5472</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5475">[RFC5475]</dt>
+        <dd>
+<span class="refAuthor">Zseby, T.</span>, <span class="refAuthor">Molina, M.</span>, <span class="refAuthor">Duffield, N.</span>, <span class="refAuthor">Niccolini, S.</span>, and <span class="refAuthor">F. Raspall</span>, <span class="refTitle">"Sampling and Filtering Techniques for IP Packet Selection"</span>, <span class="seriesInfo">RFC 5475</span>, <span class="seriesInfo">DOI 10.17487/RFC5475</span>, <time datetime="2009-03" class="refDate">March 2009</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5475">https://www.rfc-editor.org/rfc/rfc5475</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC5476">[RFC5476]</dt>
         <dd>
