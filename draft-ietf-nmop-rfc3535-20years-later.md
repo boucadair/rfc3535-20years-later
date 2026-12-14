@@ -167,7 +167,7 @@ XaaS designs assume the availability of data models that are dynamically instant
    - Accurate control loops for adaptive and deterministic service creation, delivery, and maintenance.
    - Feed an intelligence that will drive appropriate actions to adjust the current status to align with the intended status.
 
-Note, however, that leveraging on plugins, proprietary YANG data models or even CLI is still the rule in many operations, sometimes forced by the need of operating legacy infrastructures. The complexity of developing and maintaining these approach of operation is huge, as it is required to cover many OSes and vendors along the lifetime of a network device. Network models for the realization of services provide some "level" of abstraction and then allows for more automation.
+Note, however, that leveraging on plugins, proprietary YANG data models or even CLI is still the rule in many operations, sometimes forced by the need of operating legacy infrastructures. The complexity of developing and maintaining these approaches is huge, as it is required to cover many OSes and vendors along the lifetime of a network device. Network models for the realization of services provide some "level" of abstraction and thus allows for more automation.
 
 OPS-REQ-STRENGTHEN-DM:
 : Network softwarization can only happen with a strong, committed standardization effort, complemented by active involvement in open-source projects that facilitate access to code.
@@ -274,7 +274,7 @@ OPS-REQ-MAPPING:
 
 ## (In)Consistent Data Structures in Network Protocols for Data Export {#sec-con}
 
-Network Telemetry, as described in {{?RFC9232}}, involves a set of protocols. Due to the different requirements, one Network Telemetry protocol doesn't address all needs. This is mainly due to the nature of the subscribed data. BGP Monitoring Protocol (BMP) {{?RFC7854}} adds monitoring and tracing capabilities natively to the BGP process to minimize the processing overhead. While IPFIX {{?RFC7011}}{{?RFC7012}} can be applied according to {{?RFC5472}} to gain visibility into the data and forwarding planes, due to the amount of data, sampling as defined in {{?RFC5476}} and applied to IPFIX in {{?RFC5476}}{{?RFC5477}} and aggregation as defined in {{?RFC7015}} for IPFIX is needed to reduce the amount of exposed data. While YANG-Push focuses on exposing already YANG modelled data, which eases the correlation among network configuration and operational data.
+Network Telemetry, as described in {{?RFC9232}}, involves a set of protocols. Due to the different requirements, one Network Telemetry protocol doesn't address all needs. This is mainly due to the nature of the subscribed data. BGP Monitoring Protocol (BMP) {{?RFC7854}} adds monitoring and tracing capabilities natively to the BGP process to minimize the processing overhead. While IPFIX {{?RFC7011}}{{?RFC7012}} can be applied according to {{?RFC5472}} to gain visibility into the data and forwarding planes, due to the amount of data, sampling as defined in {{?RFC5475}} and applied to IPFIX in {{?RFC5476}}{{?RFC5477}} and aggregation as defined in {{?RFC7015}} for IPFIX is needed to reduce the amount of exposed data. While YANG-Push focuses on exposing already YANG modelled data, which eases the correlation among network configuration and operational data.
 
 {{?RFC9232}} is an informational document and does not specify what these Network Telemetry protocols should have in common to ensure consistent data structures for data export. While data types are fairly well aligned, a lack of metadata standardization among the Network Telemetry protocols is observed. In particular describing timestamping and where the metrics were exported from. In {{Section 4.2 of ?RFC7854}} timestamps are optional and sysName {{?RFC3418}} is only carried in the BMP initiation message ({{Section 4.3 of ?RFC7854}}), while the message header of IPFIX defined in {{Section 3.1 of ?RFC7011}} lacks the 'sysName' definition.
 
@@ -364,7 +364,7 @@ OPS-REQ-BRIDGE:
 
 ## New Service Approaches {#sec-new}
 
-The virtualization trend has made possible to dynamically instantiate Service Functions (SFs) in distributed compute facilities in the form of virtual machines or containers, as micro-services. The instantiation of the SFs is governed by cloud management systems, as it is the connectivity among the different instances or micro-services. That connectivity is typically realized by using overlay mechanisms, without any further interaction with the network. However, this approach seems to be insufficient for future services demanding stringent requirements in terms of SLOs.
+The virtualization trend has made possible it to dynamically instantiate Service Functions (SFs) in distributed compute facilities in the form of virtual machines or containers, as micro-services. The instantiation of the SFs is governed by cloud management systems, as it is the connectivity among the different instances or micro-services. That connectivity is typically realized by using overlay mechanisms, without any further interaction with the network. However, this approach seems to be insufficient for future services demanding stringent requirements in terms of SLOs.
 
 OPS-REQ-GLUE:
 : The distinct approaches followed in both the compute and the network environments makes necessary to define suitable mechanisms for enabling an efficient interplay, while highly automating the overall service delivery procedure.
@@ -470,42 +470,41 @@ OPS-REQ-GUIDANCE:
 
 * Belongs to data modeling (DM)
 * Requires protocol work (Proto)
-* Impacts deployability of standardized approaches (Deploy)
 * Has implications on integration effort by operators (Int)
 * Requires some adaptations to a Standards Developing Organization (SDO) process (Process)
 * Allows better coordination (Collaboration & Cooperation (C&C))
 * Is relevant to skill transformations (Skills)
 
-|Ops Requirement Label   | DM  | Proto    | Deploy         | Int            | Process    | C&C                         | Skills         |
-|------------------------|:---:|:--------:|:--------------:|:--------------:|:---------:|:----------------------------:|:--------------:|
-|OPS-REQ-STRENGTHEN-DM   |	X   |	         |      X		       |	               |           |	                           |                |
-|OPS-REQ-DM-RATIONALIZE  |	X   |          |      X 		   |                |    X      |            X                 |                |
-|OPS-REQ-EASE-EXPOSURE   |	X   |     X    |      X		   |      X         |           |            	               |                |
-|OPS-REQ-NW-API-DISCOVERY|	    |          |      X		   |      X         |           |            	               |                |
-|OPS-REQ-DM2API          |	    |          |      X		   |                |           |            	               |                |
-|OPS-REQ-GUIDE-AND-PROFILE   |	X   |     X    |      X		   |                |           |            	               |                |
-|OPS-REQ-ARCH            |     |     X    |      X		   |                |           |            	               |                |
-|OPS-REQ-REASSESS        |	    |     X    |       		   |                |           |            	               |                |
-|OPS-REQ-QUICK-BUT-WELL  |	X   |     X    |      X		   |                |    X      |            	               |                |	
-|OPS-REQ-INTEGRATION     |     |          |      X		   |      X         |    X      |            	               |                |			
-|OPS-REQ-ITERATE         |	    |          |       		   |                |    X      |            X                 |                |		
-|OPS-REQ-Y2KG            |	    |          |      X		   |      X         |           |            	               |                |
-|OPS-REQ-SCALE           |	X   |      X   |       		   |                |           |            	               |                |
-|OPS-REQ-MAPPING         |	    |          |      X		   |      X         |    X      |            	               |                |
-|OPS-REQ-REUSABILITY     |	    |      X   |       		   |      X         |    X      |            	               |                |
-|OPS-REQ-NEW-NEED        |	    |      X   |       		   |                |           |            	               |                |
-|OPS-REQ-UNSILO          |	    |          |      X		   |      X         |           |            	               |                |	
-|OPS-REQ-TIMELY-DM       |	X   |          |      X		   |                |    X      |            	               |                |		
-|OPS-REQ-READILY-IMPLEM  |	X   |     X    |      X		   |                |    X      |            	               |                |	
-|OPS-REQ-IT-INTEGRATION  |	    |          |      X		   |      X         |           |            	               |                |	
-|OPS-REQ-IETF-TOOLS      |	    |          |      X	   |      X         |          |            	               |               |
-|OPS-REQ-CLIENT-TOOLS    |	    |          |      X		   |      X         |           |            	               |        X       |	
-|OPS-REQ-BRIDGE          |	    |          |       		   |                |           |            X                 |      X         |
-|OPS-REQ-GLUE            |	    |          |       		   |      X         |           |            	               |        X       |
-|OPS-REQ-GUIDANCE        |	    |          |      X  		   |                |           |            	               |                |
+|Ops Requirement Label   | DM  | Proto    | Int            | Process    | C&C                         | Skills         |
+|------------------------|:---:|:--------:|:--------------:|:---------:|:----------------------------:|:--------------:|
+|OPS-REQ-STRENGTHEN-DM   |	X   |	         |	               |           |	                           |                |
+|OPS-REQ-DM-RATIONALIZE  |	X   |          |                |    X      |            X                 |                |
+|OPS-REQ-EASE-EXPOSURE   |	X   |     X    |      X         |           |            	               |                |
+|OPS-REQ-NW-API-DISCOVERY|	    |          |      X         |           |            	               |                |
+|OPS-REQ-DM2API          |	    |          |                |           |            	               |                |
+|OPS-REQ-GUIDE-AND-PROFILE|	X  |     X    |                |           |            	               |                |
+|OPS-REQ-ARCH            |     |     X    |                |           |            	               |                |
+|OPS-REQ-REASSESS        |	    |     X    |                |           |            	               |                |
+|OPS-REQ-QUICK-BUT-WELL  |	X   |     X    |                |    X      |            	               |                |	
+|OPS-REQ-INTEGRATION     |     |          |      X         |    X      |            	               |                |			
+|OPS-REQ-ITERATE         |	    |          |                |    X      |            X                 |                |		
+|OPS-REQ-Y2KG            |	    |          |      X         |           |            	               |                |
+|OPS-REQ-SCALE           |	X   |      X   |                |           |            	               |                |
+|OPS-REQ-MAPPING         |	    |          |      X         |    X      |            	               |                |
+|OPS-REQ-REUSABILITY     |	    |      X   |      X         |    X      |            	               |                |
+|OPS-REQ-NEW-NEED        |	    |      X   |                |           |            	               |                |
+|OPS-REQ-UNSILO          |	    |          |      X         |           |            	               |                |	
+|OPS-REQ-TIMELY-DM       |	X   |          |                |    X      |            	               |                |		
+|OPS-REQ-READILY-IMPLEM  |	X   |     X    |                |    X      |            	               |                |	
+|OPS-REQ-IT-INTEGRATION  |	    |          |      X         |           |            	               |                |	
+|OPS-REQ-IETF-TOOLS      |	    |          |      X         |          |            	               |               |
+|OPS-REQ-CLIENT-TOOLS    |	    |          |      X         |           |            	               |        X       |	
+|OPS-REQ-BRIDGE          |	    |          |                |           |            X                 |      X         |
+|OPS-REQ-GLUE            |	    |          |      X         |           |            	               |        X       |
+|OPS-REQ-GUIDANCE        |	    |          |                |           |            	               |                |
 {: #table-req-cat title='Requirements Classification'}
 
-The mapping beteween the various requirements types mentioned in {{sec-intro}} and these above categories is as follows:
+The mapping between the various requirements types mentioned in {{sec-intro}} and the above categories is as follows:
 
 - Recommendations to guide future protocol and data model specifications (DM, Proto).
 - Recommendations for IETF working practices (Process, Skills).
