@@ -5,13 +5,13 @@
 Network Working Group                                       M. Boucadair
 Internet-Draft                                                    Orange
 Intended status: Informational                           L. M. Contreras
-Expires: 7 June 2027                                       O. G. D. Dios
+Expires: 17 June 2027                                      O. G. D. Dios
                                                               Telefonica
                                                                  T. Graf
                                                                 Swisscom
                                                                R. Rahman
                                                                  Equinix
-                                                         4 December 2026
+                                                        14 December 2026
 
 
 An Update of Operators Requirements on Network Management Protocols and
@@ -48,7 +48,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 June 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -727,17 +727,18 @@ Table of Contents
       involvement in open-source projects that facilitate access to
       code.
 
-   OPS-REQ-DM-RATIONALIZE:  Rationalize this space and avoid redundant
-      efforts (in almost all layers (IP, optic, etc.)).  Unlike service
-      and network models, Standard-based device models are not widely
-      implemented.
+      Particularly, without data models, a Network API is essentially
+      useless.
+
+   OPS-REQ-DM-RATIONALIZE:  There is a need to rationalize this space
+      and avoid redundant efforts.
 
    OPS-REQ-EASE-EXPOSURE:  Focus on protocols and data models to expose
       network/service capabilities, network-wide services, and related
       operations.
 
-   OPS-REQ-NW-API-DISCOVERY:  Define a reference approach/process for
-      service exposure discovery (APIs discovery).
+   OPS-REQ-NW-API-DISCOVERY:  Define a reference approach for service
+      exposure discovery (APIs discovery).
 
    OPS-REQ-DM2API:  Readily available API specifications should be
       generalized from YANG modules for fast development, prototyping,
@@ -766,20 +767,16 @@ Table of Contents
 
    OPS-REQ-QUICK-BUT-WELL:  Develop a more agile process for the
       development and maintenance of YANG modules in the IETF.  RFCs
-      might not be suited for documenting YANG modules.
+      might not be suitable for documenting YANG modules.
 
    OPS-REQ-INTEGRATION:  Consider approaches to ease integration by-
-      design (e.g., protocols and data models).  The integration covers
-      both horizontal and vertical realms.  For example, there is a lack
-      of enablement of this integration across standard bodies that
-      operators are left to solve.
+      design (e.g., protocols and data models).
 
    OPS-REQ-ITERATE:  Need a velocity and approach to standardization
       that allows for business goals to be incrementally realized.
 
-   OPS-REQ-Y2KG:  Need for reference specifications to translate YANG-
-      based data into the Knowledge Graph.  Sample use cases to
-      illustrate the intended use should be considered as well.
+   OPS-REQ-Y2KG:  Need for a reference specification to translate YANG-
+      based data into the Knowledge Graph (KG).
 
    OPS-REQ-SCALE:  Consider approaches for YANG data models to scale,
       including protocol considerations (transactions, etc.).
@@ -792,11 +789,8 @@ Table of Contents
       deterministic verification, auditing, and tracing back along
       layers/models.
 
-   OPS-REQ-REUSABILITY:  Consider approaches to ensure reuse/consistent
-      data structure across various network management segments.  This
-      will ease correlating data learned using different means (IPFIX
-      [RFC7011], BGP Monitoring Protocol (BMP) [RFC7854], SYSLOG
-      [RFC5424], etc.).
+   OPS-REQ-REUSABILITY:  Consider approach to ensure reuse/consistent
+      data structure.
 
    OPS-REQ-NEW-NEED:  Profiling main network management technologies
       (e.g., recommend customized transport parameters such as timeouts
@@ -804,19 +798,28 @@ Table of Contents
       network management technologies that are applicable to a single
       deployment context.
 
-   OPS-REQ-UNSILO:  Necessity to handle the heterogeneity of data,
-      configuration, and network management/requirements.  Resolving
-      such issue could draw on insights from parallel technical fields
-      such as knowledge engineering practices and concepts associated
-      with Linked Data in the Semantic Web, areas where it is common to
-      manage problems of heterogeneity and data reconciliation across
-      various application domains.
+   OPS-REQ-UNSILO:  The convergence observed in recent years also
+      implies the need for an up-to-date refresh of management
+      capabilities and tools for conventional networks.
+
+      It highlights the necessity to handle the heterogeneity of data,
+      configuration, and network management/requirements.
+
+      From a YANG perspective, this involves easily mapping and relating
+      the data models used to manage each specific segment.
+
+      Resolving such issue could draw on insights from parallel
+      technical fields such as knowledge engineering practices and
+      concepts associated with Linked Data in the Semantic Web, areas
+      where it is common to manage problems of heterogeneity and data
+      reconciliation across various application domains.
 
    OPS-REQ-TIMELY-DM:  Consider having YANG as part of the protocol
       specification/change where possible, or have the YANG document
-      progress in parallel.
+      progress in parallel.  That may slow down the protocol
+      specification, though.
 
-   OPS-REQ-READILY-IMPLEM:  The availability of implementation is
+   OPS-REQ-READILY-IMPLEM:  The availability of implementations is
       concerning.  Consider catalyst approaches to trigger more (open)
       implementations, especially during the development of protocols/
       extensions.
@@ -829,15 +832,13 @@ Table of Contents
       yangkit) to ease integration.
 
    OPS-REQ-CLIENT-TOOLS:  Focus on tooling is needed, especially on the
-      client side.  There is a need for tools that are easy to use.
-      Likewise, there is need for support for multiple friendly, stable,
-      and feature-rich libraries for programming languages.
+      client side.
 
    OPS-REQ-BRIDGE:  Create an ecosystem where data and networking
       engineers can collaborate.
 
-   OPS-REQ-GLUE:  Distinct approaches followed in both the compute and
-      the network environments make necessary to define suitable
+   OPS-REQ-GLUE:  The distinct approaches followed in both the compute
+      and the network environments makes necessary to define suitable
       mechanisms for enabling an efficient interplay, while highly
       automating the overall service delivery procedure.
 
@@ -1090,9 +1091,9 @@ Table of Contents
    [I-D.ietf-core-comi]
               Veillette, M., Van der Stok, P., Pelov, A., Bierman, A.,
               and C. Bormann, "CoAP Management Interface (CORECONF)",
-              Work in Progress, Internet-Draft, draft-ietf-core-comi-22,
-              2 November 2026, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-core-comi-22>.
+              Work in Progress, Internet-Draft, draft-ietf-core-comi-23,
+              11 December 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-core-comi-23>.
 
    [I-D.ietf-grow-peering-api]
               Aguado, C., Griswold, M., Ramseyer, J., Servin, A.,
@@ -1181,10 +1182,6 @@ Table of Contents
               R., Scott, K., Fall, K., and H. Weiss, "Delay-Tolerant
               Networking Architecture", RFC 4838, DOI 10.17487/RFC4838,
               April 2007, <https://www.rfc-editor.org/rfc/rfc4838>.
-
-   [RFC5424]  Gerhards, R., "The Syslog Protocol", RFC 5424,
-              DOI 10.17487/RFC5424, March 2009,
-              <https://www.rfc-editor.org/rfc/rfc5424>.
 
    [RFC5472]  Zseby, T., Boschi, E., Brownlee, N., and B. Claise, "IP
               Flow Information Export (IPFIX) Applicability", RFC 5472,
