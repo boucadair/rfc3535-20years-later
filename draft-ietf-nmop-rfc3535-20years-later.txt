@@ -421,6 +421,10 @@ Table of Contents
    OPS-REQ-INTEGRATION:  Consider approaches to ease integration by-
       design (e.g., protocols and data models).
 
+      The integration covers both horizontal and vertical realms.  For
+      example, there is a lack of enablement of this integration across
+      standard bodies that operators are left to solve.
+
    OPS-REQ-ITERATE:  Need a velocity and approach to standardization
       that allows for business goals to be incrementally realized.
 
@@ -774,6 +778,10 @@ Table of Contents
 
    OPS-REQ-INTEGRATION:  Consider approaches to ease integration by-
       design (e.g., protocols and data models).
+
+      The integration covers both horizontal and vertical realms.  For
+      example, there is a lack of enablement of this integration across
+      standard bodies that operators are left to solve.
 
    OPS-REQ-ITERATE:  Need a velocity and approach to standardization
       that allows for business goals to be incrementally realized.
