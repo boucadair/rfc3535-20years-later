@@ -200,7 +200,7 @@ OPS-REQ-DM2API:
 
 ## Lack of Profiling {#sec-pro}
 
-Many NETCONF-related features are (being) specified by the IETF, but these features are not widely supported (e.g., YANG-Push {{?RFC8639}}). Some of these are not implemented because of the unbalance between actual operational need vs. complexity.
+Many NETCONF-related features are (being) specified by the IETF, but these features are not widely supported (e.g., YANG-Push {{?RFC8639}}). Some of these are not implemented because of the imbalance between actual operational need vs. complexity.
 
 OPS-REQ-GUIDE-AND-PROFILE:
 : The target application/applicability of a network management approach should be documented (e.g., edit profile documents that outline a set of recommendations for core/key features, along with appropriate justifications, will help foster more implementations that meet operators' needs). This also covers security management aspects of network management. Additionally, consider independent compliance suites to validate functions/features/etc.
@@ -236,7 +236,7 @@ One of the requirements listed in {{Section 3 of !RFC3535}} is the ease of use w
 
 Collecting YANG metrics from networks is already a struggle due to late arrival of {{?RFC8639}}, {{?RFC8640}}, {{?RFC8641}}, {{?I-D.ietf-netconf-https-notif}}, and {{?I-D.ietf-netconf-udp-notif}} for configured subscription transport protocols which defined YANG-Push in the industry. This caused network vendors to implement alternative solutions to collect real-time streaming data in the meanwhile, such as gNMI which was proposed in 2018 in {{?I-D.openconfig-rtgwg-gnmi-spec}} to the IETF but not followed up on. Unfortunately, these implementations differ between network Operating Systems (OSes) due to the lack of standardization, specifically for the metadata which would ensure machine readability.
 
-When a set of network operators were asked to which operational YANG data need to be integrated to, the answer homogeneously was message brokers and Time Series Databases. YANG-Push extensions are needed to make YANG-Push messages machine-readable and semantically validatable, to ensure consistent data processing.
+When a set of network operators were asked to which operational YANG data need to be integrated to, the answer consistently pointed to message brokers and Time Series Databases. YANG-Push extensions are needed to make YANG-Push messages machine-readable and semantically validatable, to ensure consistent data processing.
 
 Another challenge is that the subscribed YANG data referenced with 'datastore-subtree-filter' or 'datastore-xpath-filter' breaks semantic integrity which needs to be addressed by either updating {{Section 4 of ?RFC8641}} or proposing a new YANG module being used at the YANG-Push receiver.
 
@@ -364,7 +364,7 @@ OPS-REQ-BRIDGE:
 
 ## New Service Approaches {#sec-new}
 
-The virtualization trend has made possible it to dynamically instantiate Service Functions (SFs) in distributed compute facilities in the form of virtual machines or containers, as micro-services. The instantiation of the SFs is governed by cloud management systems, as it is the connectivity among the different instances or micro-services. That connectivity is typically realized by using overlay mechanisms, without any further interaction with the network. However, this approach seems to be insufficient for future services demanding stringent requirements in terms of SLOs.
+The virtualization trend has made it possible to dynamically instantiate Service Functions (SFs) in distributed compute facilities in the form of virtual machines or containers, as micro-services. The instantiation of the SFs is governed by cloud management systems, as it is the connectivity among the different instances or micro-services. That connectivity is typically realized by using overlay mechanisms, without any further interaction with the network. However, this approach seems to be insufficient for future services demanding stringent requirements in terms of SLOs.
 
 OPS-REQ-GLUE:
 : The distinct approaches followed in both the compute and the network environments makes necessary to define suitable mechanisms for enabling an efficient interplay, while highly automating the overall service delivery procedure.
@@ -477,11 +477,11 @@ OPS-REQ-GUIDANCE:
 
 |Ops Requirement Label   | DM  | Proto    | Int            | Process    | C&C                         | Skills         |
 |------------------------|:---:|:--------:|:--------------:|:---------:|:----------------------------:|:--------------:|
-|OPS-REQ-STRENGTHEN-DM   |	X   |	         |	               |           |	                           |                |
+|OPS-REQ-STRENGTHEN-DM   |	X   |	         |	               |           |	           X               |                |
 |OPS-REQ-DM-RATIONALIZE  |	X   |          |                |    X      |            X                 |                |
 |OPS-REQ-EASE-EXPOSURE   |	X   |     X    |      X         |           |            	               |                |
 |OPS-REQ-NW-API-DISCOVERY|	    |          |      X         |           |            	               |                |
-|OPS-REQ-DM2API          |	    |          |                |           |            	               |                |
+|OPS-REQ-DM2API          |	    |          |      X         |           |            	               |                |
 |OPS-REQ-GUIDE-AND-PROFILE|	X  |     X    |                |           |            	               |                |
 |OPS-REQ-ARCH            |     |     X    |                |           |            	               |                |
 |OPS-REQ-REASSESS        |	    |     X    |                |           |            	               |                |
@@ -497,11 +497,11 @@ OPS-REQ-GUIDANCE:
 |OPS-REQ-TIMELY-DM       |	X   |          |                |    X      |            	               |                |		
 |OPS-REQ-READILY-IMPLEM  |	X   |     X    |                |    X      |            	               |                |	
 |OPS-REQ-IT-INTEGRATION  |	    |          |      X         |           |            	               |                |	
-|OPS-REQ-IETF-TOOLS      |	    |          |      X         |          |            	               |               |
+|OPS-REQ-IETF-TOOLS      |	    |          |      X         |           |            	               |               |
 |OPS-REQ-CLIENT-TOOLS    |	    |          |      X         |           |            	               |        X       |	
 |OPS-REQ-BRIDGE          |	    |          |                |           |            X                 |      X         |
 |OPS-REQ-GLUE            |	    |          |      X         |           |            	               |        X       |
-|OPS-REQ-GUIDANCE        |	    |          |                |           |            	               |                |
+|OPS-REQ-GUIDANCE        |	    |          |      X         |           |            	               |                |
 {: #table-req-cat title='Requirements Classification'}
 
 The mapping between the various requirements types mentioned in {{sec-intro}} and the above categories is as follows:
