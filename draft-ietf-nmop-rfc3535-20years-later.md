@@ -385,17 +385,17 @@ OPS-REQ-GUIDANCE:
 The list of the operators' requirements discussed in the previous section is provided below:
 
 OPS-REQ-STRENGTHEN-DM:
-: Network softwarization can only happen with a strong, committed standardization effort, complemented by active involvement in open-source
-projects that facilitate access to code.
+: Network softwarization can only happen with a strong, committed standardization effort, complemented by active involvement in open-source projects that facilitate access to code.
+: Particularly, without data models, a Network API is essentially useless.
 
 OPS-REQ-DM-RATIONALIZE:
-: Rationalize this space and avoid redundant efforts (in almost all layers (IP, optic, etc.)). Unlike service and network models, Standard-based device models are not widely implemented.
+: There is a need to rationalize this space and avoid redundant efforts.
 
 OPS-REQ-EASE-EXPOSURE:
 : Focus on protocols and data models to expose network/service capabilities, network-wide services, and related operations.
 
 OPS-REQ-NW-API-DISCOVERY:
-: Define a reference approach/process for service exposure discovery (APIs discovery).
+: Define a reference approach for service exposure discovery (APIs discovery).
 
 OPS-REQ-DM2API:
 : Readily available API specifications should be generalized from YANG modules for fast development, prototyping, and validation.
@@ -410,16 +410,16 @@ OPS-REQ-REASSESS:
 : Reassessing the value of some IETF proposals compared to competing or emerging solutions (e.g., gNMI vs. YANG-Push) would be beneficial. This includes checking the value proposal of some IETF solution to take into account the operational reality. This effort may result in obsoleting existing specifications if the margin for adoption is null, typically.
 
 OPS-REQ-QUICK-BUT-WELL:
-: Develop a more agile process for the development and maintenance of YANG modules in the IETF. RFCs might not be suited for documenting YANG modules.
+: Develop a more agile process for the development and maintenance of YANG modules in the IETF. RFCs might not be suitable for documenting YANG modules.
 
 OPS-REQ-INTEGRATION:
-: Consider approaches to ease integration by-design (e.g., protocols and data models). The integration covers both horizontal and vertical realms. For example, there is a lack of enablement of this integration across standard bodies that operators are left to solve.
+: Consider approaches to ease integration by-design (e.g., protocols and data models).
 
 OPS-REQ-ITERATE:
 : Need a velocity and approach to standardization that allows for business goals to be incrementally realized.
 
 OPS-REQ-Y2KG:
-: Need for reference specifications to translate YANG-based data into the Knowledge Graph. Sample use cases to illustrate the intended use should be considered as well.
+: Need for a reference specification to translate YANG-based data into the Knowledge Graph (KG).
 
 OPS-REQ-SCALE:
 : Consider approaches for YANG data models to scale, including protocol considerations (transactions, etc.). Specifically, address telemetry scalability enhancements.
@@ -428,34 +428,38 @@ OPS-REQ-MAPPING:
 : Consider programmatic approaches to ensure deterministic mappings between service/network/device data models. Means to detect, characterize, and expose loss may be considered. Note that the cross-layer mapping is an enabler for support of deterministic verification, auditing, and tracing back along layers/models.
 
 OPS-REQ-REUSABILITY:
-: Consider approaches to ensure reuse/consistent data structure across various network management segments. This will ease correlating data learned using different means (IPFIX {{?RFC7011}},  BGP Monitoring Protocol (BMP) {{?RFC7854}}, SYSLOG {{?RFC5424}}, etc.).
+: Consider approach to ensure reuse/consistent data structure.
 
 OPS-REQ-NEW-NEED:
 : Profiling main network management technologies (e.g., recommend customized transport parameters such as timeouts and transport services) is recommended rather than defining network management technologies that are applicable to a single deployment context.
 
 OPS-REQ-UNSILO:
-: Necessity to handle the heterogeneity of data, configuration, and network management/requirements. Resolving such issue could draw on insights from parallel technical fields such as knowledge engineering practices and concepts associated with Linked Data in the Semantic Web, areas where it is common to manage problems of heterogeneity and data reconciliation across various application domains.
+: The convergence observed in recent years also implies the need for an up-to-date refresh of management capabilities and tools for conventional networks.
+: It highlights the necessity to handle the heterogeneity of data, configuration, and network management/requirements.
+: From a YANG perspective, this involves easily mapping and relating the data models used to manage each specific segment.
+: Resolving such issue could draw on insights from parallel technical fields such as knowledge engineering practices and concepts associated with Linked Data in the Semantic Web, areas where it is common to manage problems of heterogeneity and data reconciliation across various application domains.
 
 OPS-REQ-TIMELY-DM:
 : Consider having YANG as part of the protocol specification/change where possible, or have the YANG document progress in parallel.
+That may slow down the protocol specification, though.
 
 OPS-REQ-READILY-IMPLEM:
-: The availability of implementation is concerning. Consider catalyst approaches to trigger more (open) implementations, especially during the development of protocols/extensions.
+: The availability of implementations is concerning. Consider catalyst approaches to trigger more (open) implementations, especially during the development of protocols/extensions.
 
 OPS-REQ-IT-INTEGRATION:
 : There is a need to ease the integration of low-level/network-oriented solution with native "IT tooling" (e.g., https://opentelemetry.io/).
 
 OPS-REQ-IETF-TOOLS:
-: Ease exposure of libraries and host tools (e.g., yangkit) to ease integration.
+: Ease exposure of libraries and host tools (e.g., `yangkit`) to ease integration.
 
 OPS-REQ-CLIENT-TOOLS:
-: Focus on tooling is needed, especially on the client side. There is a need for tools that are easy to use. Likewise, there is need for support for multiple friendly, stable, and feature-rich libraries for programming languages.
+: Focus on tooling is needed, especially on the client side.
 
 OPS-REQ-BRIDGE:
 : Create an ecosystem where data and networking engineers can collaborate.
 
 OPS-REQ-GLUE:
-: Distinct approaches followed in both the compute and the network environments make necessary to define suitable mechanisms for enabling an efficient interplay, while highly automating the overall service delivery procedure.
+: The distinct approaches followed in both the compute and the network environments makes necessary to define suitable mechanisms for enabling an efficient interplay, while highly automating the overall service delivery procedure.
 
 OPS-REQ-GUIDANCE:
 : The target application/applicability of a network management approach should be integrated in the specification itself.
